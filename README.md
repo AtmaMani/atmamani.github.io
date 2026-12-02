@@ -1,38 +1,48 @@
 # How to build this site
-This site is built using `mkdocs`, `mkdocs-jupyter` frameworks. Source is written in Jupyter Notebooks and in Markdown files. Plugins such as `mathjax` convert `LaTex` code into beautiful equations and math notations. Theming is using `mkdocs-material`. 
+This site is built using `mkdocs` and `mkdocs-jupyter`. Source is written in Jupyter Notebooks and in Markdown files. Plugins such as `mathjax` convert `LaTex` code into beautiful equations and math notations. Theming is using `mkdocs-material`.
+
+Dependencies are managed with [uv](https://docs.astral.sh/uv/). The `Makefile` wraps the common commands, so use `make` rather than running the underlying tools directly. Run `make help` to list all targets.
 
 ## Useful links
  - https://www.mkdocs.org/getting-started/
  - https://github.com/danielfrg/mkdocs-jupyter
+ - https://docs.astral.sh/uv/
 
 ## Set up instructions
+### Install tooling
+
+```bash
+make meta-install
+```
+
+This installs `uv` and `direnv` with Homebrew.
+
 ### Environment & deps
 
 ```bash
-micromamba env create -n mkdocs python=3.12 -c conda-forge
-
-micromamba activate mkdocs
-
-pip install mkdocs
-pip install mkdocs-jupyter
-pip install mkdocs-material
+make sync
 ```
+
+This creates `.venv/` and installs the pinned dependencies from `pyproject.toml` and `uv.lock`. Python 3.12 is set in `.python-version`. To add or remove a dependency, use `uv add` or `uv remove` rather than editing `pyproject.toml` by hand.
 
 ### Running the dev server
-Use `mkdocs serve` to load server on [https://localhost:8000](https://localhost:8000). The server will auto reload on every save / update.
-
 ```bash
-micromamba activate mkdocs
-cd atmamani.github.io
-mkdocs serve
+make start
 ```
+
+This serves the site at [http://localhost:8000](http://localhost:8000). The server reloads automatically on every save or update.
 
 ### Building and deploying
 The source code for the site is under `src` folder. The built output is in `docs` folder. This is set up so, to work better with GitHub User pages. So, to build run
 
 ```bash
-cd atmamani.github.io
-mkdocs build --site-dir docs
+make build
 ```
 
-Then `add` and `commit` both the folders (the entire repo) and push to `master` branch. GitHub will take care of the rest.
+Then publish using
+
+```bash
+make publish
+```
+
+The command `make publish` runs `git status`, stages everything with `git add .`, commits with the message "updates committed via makefile", and pushes to `master`. Check `git status` first, because it stages every change in the repo. GitHub will take care of the rest.

@@ -6029,8 +6029,9 @@
 <h3 id="cuspatial">cuSpatial</h3>
 <p><strong>Summary</strong>: cuSpatial is a Python library that allows you to perform highly performant spatial computations on GPUs. At the moment, it only has about 10 capabilities / tools. When compared with FOSS4G Python libraries, it provides 1000x to 100,000x fold speed improvements on millions of records.</p>
 <p><strong>Details</strong>: <a href="https://github.com/rapidsai/cuspatial"><code>cuSpatial</code></a> is a <code>C++</code> library accelerated on GPUs using NVIDIA <code>CUDA</code>, <code>cuDF</code> the RAPIDS DataFrame library. It provides GPU acceleration to common spatial, spatio-temporal ops such as point-in-polygon tests, distances, trajectory clustering etc. Speed-ups are in the order of 10x to 10,000x.</p>
-<p><img src="https://miro.medium.com/max/960/1*TwG-HJBJ6zShWtLUV6xYmA.png" width=500>
-<center>cuSpatial technology stack</center></p>
+<p><img src="https://miro.medium.com/max/960/1*TwG-HJBJ6zShWtLUV6xYmA.png" width=500></p>
+<center>cuSpatial technology stack</center>
+
 <p>cuSpatial data is laid out as columns in GPU memory for fast data processing using GPU data parallelism. cuSpatial data can seamlessly interoperate with cuDF. Thus, for ETL, users will use cuDF to first clean non-spatial fields and then pass it to cuSpatial for spatial filtering.</p>
 <p>The example quoted in the <a href="https://medium.com/rapids-ai/releasing-cuspatial-to-accelerate-geospatial-and-spatiotemporal-processing-b686d8b32a9">medium blog</a> article explains how cuDF and cuSpatial is used to identify objects in video camera feeds, geolocate the objects from image frame to spatial coordinates for downstream GIS analysis.</p>
 <p>cuSpatial allows reading of data from relational formats - CSV, Parquet etc. and GIS formats like shapefiles. It also allows CPU datastructures like NumPy Arrays to flow into GPU data structures in a transparent fashion.</p>
