@@ -45,4 +45,4 @@ Then publish using
 make publish
 ```
 
-The command `make publish` runs `git status`, stages everything with `git add .`, commits with the message "updates committed via makefile", and pushes to `master`. Check `git status` first, because it stages every change in the repo. GitHub will take care of the rest.
+The command `make publish` runs `git status`, stages everything with `git add .`, commits with the message "updates committed via makefile", and pushes to `master`. If you want a specific commit message, then do the commit manually and call publish. Check `git status` first, because it stages every change in the repo. GitHub will take care of the rest.
