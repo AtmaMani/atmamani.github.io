@@ -1,0 +1,17 @@
+[project]
+name = "atmamani-github-io"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "mkdocs==1.6.1",
+    "mkdocs-jupyter==0.25.1",
+    "mkdocs-material==9.6.12",
+    "pymdown-extensions==10.8.1",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel==6.29.4",
+    "ipython==8.26.0",
+    "jupytext==1.16.2",
+]

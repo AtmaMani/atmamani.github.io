@@ -5,18 +5,23 @@ all: help
 .PHONY: meta-install
 ## Install development environment tooling
 meta-install:
-	brew install micromamba
+	brew install uv
 	brew install direnv
+
+.PHONY: sync
+## create or update the project env from pyproject.toml and uv.lock
+sync:
+	uv sync
 
 .PHONY: start
 ## build on-the-fly and serve local site
 start:
-	micromamba run mkdocs serve
+	uv run mkdocs serve
 
 .PHONY: build
 ## Run build saved files into html
 build:
-	. "$(shell micromamba shell hook bash)" && micromamba activate mkdocs && mkdocs build --site-dir docs
+	uv run mkdocs build --site-dir docs
 
 .PHONY: publish
 ## git add, commit, push to origin
