@@ -1,5 +1,7 @@
 Title: Atma's talks
 ## Talks in public conferences
+- 2026 [FOSS4G NA Sacramento](https://foss4gna.org)
+    - [Building a geospatial feature store with Elastic, PostGIS, Kubernetes](/talks/2026-foss4gna)
 - 2024 [FOSS4G NA St Louis](https://foss4gna.org)
     - [Building a lean and scalable raster lookup service using COGs](/talks/2024-foss4gna)
 - 2024 [Anna University](https://irs.annauniv.edu/irs/) Geo Innovation Challenge - Invited speaker series 
