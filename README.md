@@ -43,6 +43,8 @@ Then publish using
 
 ```bash
 make publish
+# or with your own commit message
+make publish MSG="add FOSS4G 2026 blog post"
 ```
 
-The command `make publish` runs `git status`, stages everything with `git add .`, commits with the message "updates committed via makefile", and pushes to `master`. If you want a specific commit message, then do the commit manually and call publish. Check `git status` first, because it stages every change in the repo. GitHub will take care of the rest.
+The command `make publish` runs `git status`, stages everything with `git add .`, commits, and pushes to `master`. The commit message defaults to "updates committed via makefile" unless you pass `MSG`. Check `git status` first, because it stages every change in the repo. GitHub will take care of the rest.

@@ -23,12 +23,15 @@ start:
 build:
 	uv run mkdocs build --site-dir docs
 
+MSG ?= updates committed via makefile
+export MSG
+
 .PHONY: publish
-## git add, commit, push to origin
+## git add, commit, push to origin. Pass a message with MSG="..."
 publish:
 	git status
 	git add .
-	git commit -m "updates committed via makefile"
+	git commit -m "$$MSG"
 	git push origin master
 
 ## Help message
