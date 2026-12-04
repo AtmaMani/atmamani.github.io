@@ -23,12 +23,6 @@ I want to deflate the most common misconception about this kind of architecture,
 
 The primary DB in this story holds roughly **150,000 customer records** in the primary table and about **500,000 records** of ancillary data split across leaf tables. These are primarily location data representing addresses, parcels and buildings. Apart from this, business intelligence data is stored in about 25 reference tables such as administrative boundaries, tax incentives, local ordinances and utility data. The BI data is used to enrich the customer records and is used in downstream processing. In the fourth quarter of 2025, the platform ran **15 million jobs**, processing about **150,000 addresses a day** and producing about **5 MB of output per address**. That is a respectable workload, but it is nowhere near hyperscale, and I would argue that even at this mid-tier scale, the design choices I outline can start to pay off.
 
-## Executive summary
-1. **PostGIS** is a spatial database that is optimized for correctness, so we kept it as the home for business data, rules and transactions, and we stopped asking it to serve bursty, high-concurrency reads that it was never designed to absorb.
-2. **Elasticsearch** is a search engine that happens to understand geometry, which makes it a remarkably good home for reference layers that cover an entire market, since it scales horizontally and answers spatial queries in milliseconds.
-3. **Parquet files on a blob store, queried in place with DuckDB**, form the third tier we are moving toward for bulky analytical outputs, and it follows the same logic as the first two splits: once a pattern has worked twice, you earn the right to try it a third time.
-4. None of this is free. We traded a simple architecture for a performant one, and I will be upfront about the bill at the end.
-
 ## Where we started
 Version 1 of the software stack was the kind of architecture you would normally pick, nothing extraordinary: a cloud provider (GCP), a managed PostGIS instance (Cloud SQL with 4 vCPUs and 16 GB of memory) with high availability and one read replica, a Kubernetes (GKE) cluster running a task engine for background workloads, a few targeted microservices running on FastAPI, and a front end built with Vue for the customer.
 
