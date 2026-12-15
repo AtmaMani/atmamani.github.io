@@ -169,4 +169,4 @@ If your data is small or row-level updates dominate your workload, a relational 
 - [Incremental materialized views](https://clickhouse.com/docs/concepts/features/materialized-views/incremental-materialized-view)
 - [Inserting data](https://clickhouse.com/docs/concepts/features/operations/insert/inserting-data)
 - [Geographical coordinate functions](https://clickhouse.com/docs/reference/functions/regular-functions/geo/coordinates)
-- [PostGIS documentation](https://postgis.net/documentation/)
+- [PostGIS documentation](https://postgis.net/documentation/) 
